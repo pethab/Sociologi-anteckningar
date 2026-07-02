@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sociologi — Teoretiska kunskaper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+
+:root{
+  --sage:#4a7c6f;--sage-light:#e8f2ef;--sage-mid:#c5ddd8;
+  --gold:#c2853a;--gold-light:#faf2e8;
+  --bg:#f5f5f3;--surface:#fff;--surface2:#f0f0ee;
+  --text:#1a1a1a;--text2:#666;--border:#e0e0dd;
+}
+
+.doc-wrap{padding:2rem 1.5rem 4rem;max-width:740px;margin:0 auto}
+
+/* Cover */
+.cover{text-align:center;padding:3.5rem 2rem 3rem;margin-bottom:2rem;background:var(--sage-light);border-radius:16px;border:1px solid var(--sage-mid);position:relative}
+.cover-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:.9rem}
+.cover-title{font-size:2.6rem;font-weight:600;color:#1a1a1a;line-height:1.15;margin-bottom:.5rem}
+.cover-sub{font-size:1rem;color:var(--text2)}
+.teacher-btn{position:absolute;top:14px;right:16px;font-size:12px;color:var(--sage);cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-family:inherit;opacity:.7}
+.teacher-btn:hover{opacity:1;text-decoration:underline}
+
+/* TOC */
+.toc{background:var(--surface);border-radius:12px;border:1px solid var(--border);padding:1.5rem;margin-bottom:2.5rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.toc-title{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.toc-item{font-size:14px;color:var(--text);padding:6px 8px;cursor:pointer;display:flex;gap:10px;align-items:center;border-radius:7px;transition:background .15s}
+.toc-item:hover{background:var(--sage-light)}
+.toc-num{color:var(--sage);font-weight:600;min-width:22px}
+
+/* Progress */
+.progress-label{font-size:12px;color:var(--text2);margin-bottom:5px}
+.progress-bar-wrap{background:var(--border);border-radius:4px;height:6px;margin-bottom:1.75rem;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--sage);border-radius:4px;transition:width .4s ease;width:0%}
+
+/* Chapters */
+.chapter{margin-bottom:3rem}
+.chapter-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:2px solid var(--sage-mid)}
+.chapter-num{background:var(--sage);color:#fff;font-size:13px;font-weight:600;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chapter-title{font-size:1.4rem;font-weight:600;color:var(--text)}
+
+/* Sections */
+.section{margin-bottom:1rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.section-header{display:flex;align-items:center;gap:8px;padding:.9rem 1rem;cursor:pointer;user-select:none;transition:background .15s}
+.section-header:hover{background:var(--sage-light)}
+.section-num{font-size:12px;font-weight:600;color:var(--sage);min-width:38px}
+.section-name{font-size:15px;font-weight:500;color:var(--text);flex:1}
+.toggle-icon{color:var(--text2);font-size:16px;transition:transform .22s;flex-shrink:0}
+.toggle-icon.open{transform:rotate(180deg)}
+
+.section-body{display:none;padding:1.1rem 1rem 1rem;border-top:1px solid var(--border)}
+.section-body.open{display:block}
+
+/* Student YouTube lectures */
+.yt-wrap{margin-bottom:1.1rem}
+.yt-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;font-weight:600}
+.yt-err{font-size:12px;color:#c0392b;margin-bottom:6px;display:none}
+.yt-item{margin-bottom:12px}
+.yt-item-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.yt-item-del{font-size:16px;color:#bbb;background:none;border:none;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0}
+.yt-item-del:hover{color:#c0392b}
+.yt-embed-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000}
+.yt-embed-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.yt-add-row{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.yt-add-row input{flex:1;min-width:150px;font-size:13px;padding:7px 9px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;outline:none}
+.yt-add-row input:focus{border-color:var(--sage)}
+.yt-add-btn{font-size:13px;color:#fff;background:var(--sage);border:none;border-radius:7px;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:500;white-space:nowrap}
+.yt-add-btn:hover{background:#3a6259}
+
+/* Notes */
+.notes-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;font-weight:600}
+.notes-area{width:100%;min-height:90px;font-family:inherit;font-size:14px;color:var(--text);background:var(--gold-light);border:1px solid #e0c89a;border-radius:8px;padding:10px 13px;resize:vertical;line-height:1.65;outline:none;transition:border-color .2s}
+.notes-area:focus{border-color:var(--gold)}
+.notes-area::placeholder{color:#c2a06a}
+.save-row{display:flex;justify-content:flex-end;margin-top:7px}
+.save-btn{font-size:12px;color:var(--text2);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer;font-family:inherit;transition:all .15s}
+.save-btn:hover{background:var(--surface2)}
+.save-btn.saved{color:var(--sage);border-color:var(--sage-mid)}
+
+/* ── Overlay ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:14px;border:1px solid var(--border);padding:1.75rem;width:360px;max-width:92vw;box-shadow:0 12px 40px rgba(0,0,0,.15)}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:.6rem;color:var(--text);display:flex;align-items:center;gap:7px}
+.modal p{font-size:13px;color:var(--text2);margin-bottom:12px}
+.modal input[type=password]{width:100%;font-size:14px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;margin-bottom:10px;outline:none}
+.modal input:focus{border-color:var(--sage)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end}
+.btn-primary{background:var(--sage);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500}
+.btn-primary:hover{background:#3a6259}
+.btn-cancel{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;color:var(--text2);font-family:inherit}
+.err-msg{font-size:12px;color:#c0392b;margin-bottom:8px;display:none}
+.modal-hint{font-size:11px;color:var(--text2);margin-top:12px}
+
+/* ── Editor panel ── */
+.editor-panel{display:none;border:2px solid var(--sage-mid);border-radius:14px;margin-bottom:2rem;overflow:hidden;box-shadow:0 4px 16px rgba(74,124,111,.12)}
+.editor-panel.show{display:block}
+.editor-topbar{background:#2d5c52;color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.editor-topbar-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.editor-logout{font-size:12px;color:#9fd4c8;background:none;border:none;cursor:pointer;font-family:inherit}
+.editor-logout:hover{color:#fff}
+
+.editor-body{padding:1.5rem;background:#f7fdfb;max-height:600px;overflow-y:auto}
+
+.text-ed-group{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--sage-mid)}
+.text-ed-group:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.ed-field-label{font-size:11px;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;font-weight:600}
+.ed-field-label+.ed-field-label{margin-top:10px}
+.ed-text-input{width:100%;font-size:14px;padding:8px 10px;border-radius:7px;border:1px solid var(--sage-mid);background:#fff;color:var(--text);font-family:inherit;outline:none;margin-bottom:2px}
+.ed-text-input:focus{border-color:var(--sage)}
+.ed-save-row{display:flex;justify-content:flex-end;margin-top:10px}
+.ed-btn{font-size:12px;background:var(--sage);color:#fff;border:none;border-radius:7px;padding:6px 16px;cursor:pointer;font-family:inherit;font-weight:500;transition:background .15s}
+.ed-btn:hover{background:#3a6259}
+.ed-btn.ghost{background:none;border:1px solid var(--sage-mid);color:var(--sage)}
+.ed-btn.ghost:hover{background:var(--sage-light)}
+
+/* Export bar */
+.export-bar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.export-label{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.export-btns{display:flex;gap:8px;flex-wrap:wrap}
+.export-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:inherit;font-weight:500;color:var(--sage);background:var(--sage-light);border:1px solid var(--sage-mid);border-radius:7px;padding:7px 13px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.export-btn:hover{background:var(--sage-mid)}
+
+@media print{
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .editor-panel,.export-bar,.teacher-btn,.save-row,.toggle-icon,.yt-add-row,.yt-item-del{display:none!important}
+  .section-body{display:block!important}
+  .section{break-inside:avoid;border:1px solid #ddd;margin-bottom:.75rem}
+  .notes-area{border:1px solid #ccc;min-height:60px;resize:none;background:#fffdf7}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<div class="cover">
+
+  <div class="cover-label" id="cv-label">Teoretiska kunskaper</div>
+  <div class="cover-title" id="cv-title">Sociologi</div>
+  <div class="cover-sub" id="cv-sub">Interaktivt studiedokument</div>
+</div>
+
+<!-- Editor panel -->
+<div class="editor-panel" id="editor-panel">
+  <div class="editor-topbar">
+    <span class="editor-topbar-title"><i class="ti ti-edit"></i> Lärarläge — redigera dokumentet</span>
+    <button class="editor-logout" onclick="logout()">Logga ut</button>
+  </div>
+  <div class="editor-body" id="editor-body"></div>
+</div>
+
+<div class="toc">
+  <div class="toc-title">Innehåll</div>
+  <div class="toc-item" onclick="jumpTo('ch1')"><span class="toc-num">1</span><span class="toc-ch-name" data-ch="1">Socialisation</span></div>
+  <div class="toc-item" onclick="jumpTo('ch2')"><span class="toc-num">2</span><span class="toc-ch-name" data-ch="2">Social organisation</span></div>
+  <div class="toc-item" onclick="jumpTo('ch3')"><span class="toc-num">3</span><span class="toc-ch-name" data-ch="3">Modernitet</span></div>
+</div>
+
+<div class="progress-label" id="prog-label">Dina anteckningar: 0 av 17 avsnitt ifyllda</div>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
+
+<div class="export-bar">
+  <span class="export-label"><i class="ti ti-download"></i> Exportera mina anteckningar</span>
+  <div class="export-btns">
+    <button class="export-btn" onclick="exportPDF()"><i class="ti ti-file-type-pdf"></i> Spara som PDF</button>
+    <button class="export-btn" onclick="exportTXT()"><i class="ti ti-file-text"></i> Ladda ner som textfil</button>
+    <button class="export-btn" onclick="copyAll()"><i class="ti ti-clipboard"></i> <span id="copy-label">Kopiera alla anteckningar</span></button>
+  </div>
+</div>
+
+<!-- KAP 1 -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header"><div class="chapter-num">1</div><div class="chapter-title ch-title" data-ch="1">Socialisation</div></div>
+  <div class="section" data-key="1.1"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">1.1</span><span class="section-name">Biologiska förutsättningar</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="1.1"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="1.2"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">1.2</span><span class="section-name">Social interaktion</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="1.2"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="1.3"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">1.3</span><span class="section-name">George Herbert Mead</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="1.3"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+</div>
+
+<!-- KAP 2 -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header"><div class="chapter-num">2</div><div class="chapter-title ch-title" data-ch="2">Social organisation</div></div>
+  <div class="section" data-key="2.1"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.1</span><span class="section-name">Vad är ett samhälle?</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.1"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.2"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.2</span><span class="section-name">Samhällsförändring</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.2"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.3"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.3</span><span class="section-name">Inledningskapitlet</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.3"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.4"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.4</span><span class="section-name">Familj- och alliansbaserad samhällsorganisation</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.4"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.5"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.5</span><span class="section-name">Statsbaserad samhällsorganisation</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.5"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.6"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.6</span><span class="section-name">Demokrati</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.6"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.7"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.7</span><span class="section-name">Sociala kapitalformer</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.7"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.8"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.8</span><span class="section-name">Pierre Bourdieu</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.8"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="2.9"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">2.9</span><span class="section-name">Thomas Ziehe</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="2.9"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+</div>
+
+<!-- KAP 3 -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header"><div class="chapter-num">3</div><div class="chapter-title ch-title" data-ch="3">Modernitet</div></div>
+  <div class="section" data-key="3.1"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.1</span><span class="section-name">Handel, kapitalism och det svarta guldet</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.1"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.2"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.2</span><span class="section-name">Upplösningar</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.2"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.3"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.3</span><span class="section-name">Strukturella processer</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.3"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.4.1"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.4.1</span><span class="section-name">Max Weber och Emile Durkheim</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.4.1"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.4.2"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.4.2</span><span class="section-name">Hartmut Rosa</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.4.2"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.4.3"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.4.3</span><span class="section-name">Jonna Bornemark och Mikael Kurkiala</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.4.3"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.5"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.5</span><span class="section-name">Nationalism och rasism</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.5"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.6"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.6</span><span class="section-name">Varför begår människor brott?</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.6"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+  <div class="section" data-key="3.7"><div class="section-header" onclick="toggleSection(this)"><span class="section-num">3.7</span><span class="section-name">Hur uppstår förintelser av folkgrupper?</span><i class="ti ti-chevron-down toggle-icon"></i></div><div class="section-body"><div class="notes-label">Anteckningar</div><textarea class="notes-area" placeholder="Skriv dina anteckningar här..." oninput="updateProgress()" data-nkey="3.7"></textarea><div class="save-row"><button class="save-btn" onclick="saveNote(this)">Spara</button></div></div></div>
+</div>
+
+</div><!-- /doc-wrap -->
+
+<!-- Login overlay -->
+<div class="overlay" id="login-overlay">
+  <div class="modal">
+    <h3><i class="ti ti-lock"></i> Lärarläge</h3>
+    <p>Ange lösenord för att redigera dokumentet.</p>
+    <div class="err-msg" id="err-msg">Fel lösenord, försök igen.</div>
+    <input type="password" id="pw-input" placeholder="Lösenord..." onkeydown="if(event.key==='Enter')checkPw()"/>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="hideLogin()">Avbryt</button>
+      <button class="btn-primary" onclick="checkPw()">Logga in</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const PW = 'larare123';
+
+// Hemligt tangentbordskommando: tryck L tre gånger snabbt
+let lPresses = 0, lTimer = null;
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'l' || e.key === 'L') {
+    lPresses++;
+    clearTimeout(lTimer);
+    if (lPresses >= 3) { lPresses = 0; showLogin(); }
+    else { lTimer = setTimeout(() => lPresses = 0, 800); }
+  }
+});
+function getD(){ try{return JSON.parse(localStorage.getItem('soc_teacher')||'{}')}catch(e){return{}} }
+function setD(d){ try{localStorage.setItem('soc_teacher',JSON.stringify(d))}catch(e){} }
+
+function showLogin(){ document.getElementById('login-overlay').classList.add('show'); setTimeout(()=>document.getElementById('pw-input').focus(),80) }
+function hideLogin(){ document.getElementById('login-overlay').classList.remove('show'); document.getElementById('pw-input').value=''; document.getElementById('err-msg').style.display='none' }
+function checkPw(){
+  if(document.getElementById('pw-input').value===PW){ hideLogin(); openEditor() }
+  else{ document.getElementById('err-msg').style.display='block'; document.getElementById('pw-input').value=''; document.getElementById('pw-input').focus() }
+}
+function logout(){ document.getElementById('editor-panel').classList.remove('show') }
+function openEditor(){ document.getElementById('editor-panel').classList.add('show'); renderTextTab(); document.getElementById('editor-panel').scrollIntoView({behavior:'smooth',block:'start'}) }
+
+/* TEXT TAB */
+function renderTextTab(){
+  const d=getD();
+  const body=document.getElementById('editor-body');
+  const cvLabel=d.cover?.label||'Teoretiska kunskaper';
+  const cvTitle=d.cover?.title||'Sociologi';
+  const cvSub=d.cover?.sub||'Interaktivt studiedokument';
+
+  let html=`<div class="text-ed-group">
+    <div class="ed-field-label">Framsida — etikett (liten text ovanför)</div>
+    <input class="ed-text-input" type="text" id="ed-cv-label" value="${esc(cvLabel)}"/>
+    <div class="ed-field-label">Framsida — huvudrubrik</div>
+    <input class="ed-text-input" type="text" id="ed-cv-title" value="${esc(cvTitle)}"/>
+    <div class="ed-field-label">Framsida — underrubrik</div>
+    <input class="ed-text-input" type="text" id="ed-cv-sub" value="${esc(cvSub)}"/>
+    <div class="ed-save-row"><button class="ed-btn" onclick="saveCover()">Spara framsida</button></div>
+  </div>`;
+
+  [1,2,3].forEach(n=>{
+    const chName=d['ch'+n]?.name||document.querySelector('.ch-title[data-ch="'+n+'"]').textContent;
+    html+=`<div class="text-ed-group">
+      <div class="ed-field-label">Kapitel ${n} — kapitelrubrik</div>
+      <input class="ed-text-input" type="text" id="ed-ch${n}" value="${esc(chName)}"/>
+      <div class="ed-save-row"><button class="ed-btn" onclick="saveChapter(${n})">Spara kapitel ${n}</button></div>
+    </div>`;
+  });
+
+  document.querySelectorAll('.section[data-key]').forEach(sec=>{
+    const key=sec.dataset.key;
+    const cur=d['sec-'+key]?.name||sec.querySelector('.section-name').textContent;
+    html+=`<div class="text-ed-group">
+      <div class="ed-field-label">Avsnitt ${key} — rubrik</div>
+      <input class="ed-text-input" type="text" id="ed-sec-${key.replace(/\./g,'-')}" value="${esc(cur)}"/>
+      <div class="ed-save-row"><button class="ed-btn" onclick="saveSecName('${key}')">Spara</button></div>
+    </div>`;
+  });
+
+  body.innerHTML=html;
+}
+
+function saveCover(){
+  const d=getD();
+  d.cover={label:v('ed-cv-label'),title:v('ed-cv-title'),sub:v('ed-cv-sub')};
+  setD(d); applyTexts();
+  const btn=event.target; flashBtn(btn);
+}
+function saveChapter(n){
+  const d=getD();
+  d['ch'+n]={name:v('ed-ch'+n)};
+  setD(d); applyTexts();
+  flashBtn(event.target);
+}
+function saveSecName(key){
+  const d=getD();
+  d['sec-'+key]={name:v('ed-sec-'+key.replace(/\./g,'-'))};
+  setD(d); applyTexts();
+  flashBtn(event.target);
+}
+
+function applyTexts(){
+  const d=getD();
+  if(d.cover){
+    setText('cv-label',d.cover.label);
+    setText('cv-title',d.cover.title);
+    setText('cv-sub',d.cover.sub);
+  }
+  [1,2,3].forEach(n=>{
+    if(d['ch'+n]){
+      document.querySelectorAll('.ch-title[data-ch="'+n+'"]').forEach(el=>el.textContent=d['ch'+n].name);
+      document.querySelectorAll('.toc-ch-name[data-ch="'+n+'"]').forEach(el=>el.textContent=d['ch'+n].name);
+    }
+  });
+  document.querySelectorAll('.section[data-key]').forEach(sec=>{
+    const key=sec.dataset.key;
+    if(d['sec-'+key]) sec.querySelector('.section-name').textContent=d['sec-'+key].name;
+  });
+}
+
+/* Student YouTube lectures (personligt sparade i elevens webbläsare) */
+function ytKey(key){return 'soc_yt_'+key}
+function getYt(key){try{return JSON.parse(localStorage.getItem(ytKey(key))||'[]')}catch(e){return []}}
+function setYt(key,arr){try{localStorage.setItem(ytKey(key),JSON.stringify(arr))}catch(e){}}
+function extractYouTubeId(url){
+  const m=(url||'').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+function buildYtBlock(key){
+  const sk=key.replace(/\./g,'-');
+  const wrap=document.createElement('div');
+  wrap.className='yt-wrap';
+  wrap.innerHTML=`<div class="yt-label">Inspelade föreläsningar</div>
+    <div class="yt-err" id="yt-err-${sk}">Kunde inte tolka länken. Klistra in en vanlig YouTube-länk.</div>
+    <div class="yt-list" id="yt-list-${sk}"></div>
+    <div class="yt-add-row">
+      <input type="text" placeholder="Titel (valfritt)" id="yt-title-${sk}"/>
+      <input type="text" placeholder="Klistra in YouTube-länk..." id="yt-url-${sk}" onkeydown="if(event.key==='Enter')addYtLecture('${key}')"/>
+      <button class="yt-add-btn" onclick="addYtLecture('${key}')">+ Lägg till</button>
+    </div>`;
+  return wrap;
+}
+function renderYtList(key){
+  const sk=key.replace(/\./g,'-');
+  const listEl=document.getElementById('yt-list-'+sk);
+  if(!listEl) return;
+  const items=getYt(key);
+  listEl.innerHTML='';
+  items.forEach((it,i)=>{
+    const div=document.createElement('div');
+    div.className='yt-item';
+    div.innerHTML=`<div class="yt-item-title"><span>${esc(it.title||'Föreläsning '+(i+1))}</span><button class="yt-item-del" onclick="removeYtLecture('${key}',${i})" title="Ta bort">×</button></div>
+      <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${it.id}" allowfullscreen loading="lazy"></iframe></div>`;
+    listEl.appendChild(div);
+  });
+}
+function addYtLecture(key){
+  const sk=key.replace(/\./g,'-');
+  const urlInput=document.getElementById('yt-url-'+sk);
+  const titleInput=document.getElementById('yt-title-'+sk);
+  const errEl=document.getElementById('yt-err-'+sk);
+  const id=extractYouTubeId(urlInput.value.trim());
+  if(!id){ errEl.style.display='block'; return; }
+  errEl.style.display='none';
+  const items=getYt(key);
+  items.push({id,title:titleInput.value.trim()});
+  setYt(key,items);
+  urlInput.value=''; titleInput.value='';
+  renderYtList(key);
+}
+function removeYtLecture(key,i){
+  const items=getYt(key);
+  items.splice(i,1);
+  setYt(key,items);
+  renderYtList(key);
+}
+
+/* helpers */
+function v(id){return(document.getElementById(id)?.value||'').trim()}
+function setText(id,val){const el=document.getElementById(id);if(el&&val)el.textContent=val}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function flashBtn(btn){
+  if(!btn) return;
+  const orig=btn.textContent;
+  btn.textContent='Sparat ✓'; btn.style.background='#3a6259';
+  setTimeout(()=>{btn.textContent=orig; btn.style.background=''},1800);
+}
+
+function toggleSection(h){
+  const icon=h.querySelector('.toggle-icon');
+  const body=h.nextElementSibling;
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  icon.classList.toggle('open',!open);
+}
+function jumpTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function saveNote(btn){
+  const ta=btn.closest('.section-body').querySelector('textarea');
+  try{localStorage.setItem('soc_note_'+ta.dataset.nkey,ta.value)}catch(e){}
+  btn.textContent='Sparat ✓'; btn.classList.add('saved');
+  setTimeout(()=>{btn.textContent='Spara'; btn.classList.remove('saved')},2000);
+}
+function updateProgress(){
+  const areas=document.querySelectorAll('.notes-area');
+  let f=0; areas.forEach(a=>{if(a.value.trim())f++});
+  document.getElementById('prog-bar').style.width=Math.round(f/areas.length*100)+'%';
+  document.getElementById('prog-label').textContent='Dina anteckningar: '+f+' av '+areas.length+' avsnitt ifyllda';
+}
+
+/* Export functions */
+function exportPDF(){
+  // Open all sections so they print
+  document.querySelectorAll('.section-body').forEach(b=>b.classList.add('open'));
+  window.print();
+}
+
+function exportTXT(){
+  const d=getD();
+  const cv_title=d.cover?.title||'Sociologi';
+  let out='';
+  out+='═══════════════════════════════════════\n';
+  out+=cv_title+' — Mina anteckningar\n';
+  out+='Exporterat: '+new Date().toLocaleDateString('sv-SE')+'\n';
+  out+='═══════════════════════════════════════\n\n';
+
+  document.querySelectorAll('.chapter').forEach(ch=>{
+    const chTitle=ch.querySelector('.chapter-title').textContent;
+    out+='\n━━━ '+chTitle.toUpperCase()+' ━━━\n\n';
+    ch.querySelectorAll('.section[data-key]').forEach(sec=>{
+      const num=sec.querySelector('.section-num').textContent;
+      const name=sec.querySelector('.section-name').textContent;
+      const ta=sec.querySelector('textarea');
+      const note=ta?.value?.trim()||'';
+      out+=num+' '+name+'\n';
+      out+='───────────────────────────────────────\n';
+      out+=(note||'(inga anteckningar)')+'\n\n';
+    });
+  });
+
+  const blob=new Blob([out],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='sociologi-anteckningar.txt';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function copyAll(){
+  const d=getD();
+  const cv_title=d.cover?.title||'Sociologi';
+  let out=cv_title+' — Mina anteckningar\n\n';
+  document.querySelectorAll('.chapter').forEach(ch=>{
+    const chTitle=ch.querySelector('.chapter-title').textContent;
+    out+=chTitle.toUpperCase()+'\n\n';
+    ch.querySelectorAll('.section[data-key]').forEach(sec=>{
+      const num=sec.querySelector('.section-num').textContent;
+      const name=sec.querySelector('.section-name').textContent;
+      const note=sec.querySelector('textarea')?.value?.trim()||'';
+      out+=num+' '+name+'\n'+(note||'(inga anteckningar)')+'\n\n';
+    });
+  });
+  navigator.clipboard.writeText(out).then(()=>{
+    const lbl=document.getElementById('copy-label');
+    lbl.textContent='Kopierat ✓';
+    setTimeout(()=>lbl.textContent='Kopiera alla anteckningar',2200);
+  });
+}
+
+/* init */
+document.querySelectorAll('.notes-area').forEach(ta=>{
+  try{const s=localStorage.getItem('soc_note_'+ta.dataset.nkey);if(s)ta.value=s}catch(e){}
+});
+document.querySelectorAll('.section[data-key]').forEach(sec=>{
+  const key=sec.dataset.key;
+  sec.querySelector('.section-body').prepend(buildYtBlock(key));
+  renderYtList(key);
+});
+applyTexts();
+updateProgress();
+</script>
+</body>
+</html>
